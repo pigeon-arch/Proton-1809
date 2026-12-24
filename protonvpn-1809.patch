@@ -60,12 +60,12 @@ diff -ruN orig/src/Client/Localization/ProtonVPN.Client.Localization.Installers/
          <UseWinUI>true</UseWinUI>
 diff -ruN orig/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs win-app-master/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs
 --- orig/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs	2026-12-24 08:25:24.885306012 +0000
-+++ win-app-master/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs	2026-12-24 08:25:49.698310555 +0000
++++ win-app-master/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs	2026-12-24 08:44:35.606484296 +0000
 @@ -31,6 +31,7 @@
  using ProtonVPN.ProcessCommunication.Contracts.Entities.Settings;
  using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn;
  using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn.Extensions;
-+using ProtonVPN.Common.Core.Helpers;
++using OSVersion = ProtonVPN.Common.Core.Helpers.OSVersion;
  
  namespace ProtonVPN.Client.Logic.Connection.RequestCreators;
  
@@ -170,12 +170,12 @@ diff -ruN orig/src/Common/ProtonVPN.Common.Core/Helpers/OSVersion.cs win-app-mas
          return IsOrHigherThan(Windows11Version);
 diff -ruN orig/src/ProtonVPN.Service/Driver/CalloutDriver.cs win-app-master/src/ProtonVPN.Service/Driver/CalloutDriver.cs
 --- orig/src/ProtonVPN.Service/Driver/CalloutDriver.cs	2026-12-24 08:25:24.919101275 +0000
-+++ win-app-master/src/ProtonVPN.Service/Driver/CalloutDriver.cs	2026-12-24 08:25:49.696587012 +0000
++++ win-app-master/src/ProtonVPN.Service/Driver/CalloutDriver.cs	2026-12-24 08:44:36.022395675 +0000
 @@ -18,6 +18,7 @@
   */
  
  using ProtonVPN.OperatingSystems.Services.Contracts;
-+using ProtonVPN.Common.Core.Helpers;
++using OSVersion = ProtonVPN.Common.Core.Helpers.OSVersion;
  
  namespace ProtonVPN.Service.Driver;
  
@@ -194,12 +194,12 @@ diff -ruN orig/src/ProtonVPN.Service/Driver/CalloutDriver.cs win-app-master/src/
              _service.StartWithRetry();
 diff -ruN orig/src/ProtonVPN.Service/Firewall/Firewall.cs win-app-master/src/ProtonVPN.Service/Firewall/Firewall.cs
 --- orig/src/ProtonVPN.Service/Firewall/Firewall.cs	2026-12-24 08:25:24.919199302 +0000
-+++ win-app-master/src/ProtonVPN.Service/Firewall/Firewall.cs	2026-12-24 08:25:49.697460682 +0000
++++ win-app-master/src/ProtonVPN.Service/Firewall/Firewall.cs	2026-12-24 08:44:36.023940187 +0000
 @@ -29,6 +29,7 @@
  using ProtonVPN.Service.Driver;
  using ProtonVPN.Vpn.NRPT;
  using Action = ProtonVPN.NetworkFilter.Action;
-+using ProtonVPN.Common.Core.Helpers;
++using OSVersion = ProtonVPN.Common.Core.Helpers.OSVersion;
  
  namespace ProtonVPN.Service.Firewall;
  
@@ -228,12 +228,12 @@ diff -ruN orig/src/ProtonVPN.Service/Firewall/Firewall.cs win-app-master/src/Pro
              case DnsBlockMode.Nrpt:
 diff -ruN orig/src/ProtonVPN.Service/Settings/ServiceSettings.cs win-app-master/src/ProtonVPN.Service/Settings/ServiceSettings.cs
 --- orig/src/ProtonVPN.Service/Settings/ServiceSettings.cs	2026-12-24 08:25:24.919587780 +0000
-+++ win-app-master/src/ProtonVPN.Service/Settings/ServiceSettings.cs	2026-12-24 08:25:49.697805502 +0000
++++ win-app-master/src/ProtonVPN.Service/Settings/ServiceSettings.cs	2026-12-24 08:44:36.020824832 +0000
 @@ -26,6 +26,7 @@
  using ProtonVPN.ProcessCommunication.Contracts.Entities.Settings;
  using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn;
  using ProtonVPN.Service.Firewall;
-+using ProtonVPN.Common.Core.Helpers;
++using OSVersion = ProtonVPN.Common.Core.Helpers.OSVersion;
  
  namespace ProtonVPN.Service.Settings;
  
