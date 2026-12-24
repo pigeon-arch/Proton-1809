@@ -1,0 +1,253 @@
+diff -ruN orig/Setup/SetupBase.iss win-app-master/Setup/SetupBase.iss
+--- orig/Setup/SetupBase.iss	2026-12-24 08:25:24.855697510 +0000
++++ win-app-master/Setup/SetupBase.iss	2026-12-24 08:25:49.724853423 +0000
+@@ -674,7 +674,7 @@
+   SetSilentModes();
+   SetIsToDisableAutoUpdate();
+   SetIsToOpenOnDesktop();
+-  if IsWindowsVersionEqualOrHigher(10, 0, 19041) = False then begin
++  if IsWindowsVersionEqualOrHigher(10, 0, 17763) = False then begin
+     if WizardSilent() = false then begin
+       MsgBox('This application does not support your Windows version. You will be redirected to a download page with an application suitable for your Windows version. ', mbInformation, MB_OK);
+       ShellExec('open', 'https://protonvpn.com/free-vpn/windows/windows7', '', '', SW_SHOW, ewNoWait, ErrCode);
+diff -ruN orig/src/Client/Common/ProtonVPN.Client.Common.Interop/ProtonVPN.Client.Common.Interop.csproj win-app-master/src/Client/Common/ProtonVPN.Client.Common.Interop/ProtonVPN.Client.Common.Interop.csproj
+--- orig/src/Client/Common/ProtonVPN.Client.Common.Interop/ProtonVPN.Client.Common.Interop.csproj	2026-12-24 08:25:24.859164964 +0000
++++ win-app-master/src/Client/Common/ProtonVPN.Client.Common.Interop/ProtonVPN.Client.Common.Interop.csproj	2026-12-24 08:25:49.724229537 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <ImplicitUsings>enable</ImplicitUsings>
+         <Nullable>enable</Nullable>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+diff -ruN orig/src/Client/Common/ProtonVPN.Client.Common.UI/ProtonVPN.Client.Common.UI.csproj win-app-master/src/Client/Common/ProtonVPN.Client.Common.UI/ProtonVPN.Client.Common.UI.csproj
+--- orig/src/Client/Common/ProtonVPN.Client.Common.UI/ProtonVPN.Client.Common.UI.csproj	2026-12-24 08:25:24.875484747 +0000
++++ win-app-master/src/Client/Common/ProtonVPN.Client.Common.UI/ProtonVPN.Client.Common.UI.csproj	2026-12-24 08:25:49.723837767 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RootNamespace>ProtonVPN.Client.Common.UI</RootNamespace>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <UseWinUI>true</UseWinUI>
+diff -ruN orig/src/Client/Localization/ProtonVPN.Client.Localization/ProtonVPN.Client.Localization.csproj win-app-master/src/Client/Localization/ProtonVPN.Client.Localization/ProtonVPN.Client.Localization.csproj
+--- orig/src/Client/Localization/ProtonVPN.Client.Localization/ProtonVPN.Client.Localization.csproj	2026-12-24 08:25:24.878378249 +0000
++++ win-app-master/src/Client/Localization/ProtonVPN.Client.Localization/ProtonVPN.Client.Localization.csproj	2026-12-24 08:25:49.722515764 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RootNamespace>ProtonVPN.Client.Localization</RootNamespace>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <UseWinUI>true</UseWinUI>
+diff -ruN orig/src/Client/Localization/ProtonVPN.Client.Localization.Installers/ProtonVPN.Client.Localization.Installers.csproj win-app-master/src/Client/Localization/ProtonVPN.Client.Localization.Installers/ProtonVPN.Client.Localization.Installers.csproj
+--- orig/src/Client/Localization/ProtonVPN.Client.Localization.Installers/ProtonVPN.Client.Localization.Installers.csproj	2026-12-24 08:25:24.878089687 +0000
++++ win-app-master/src/Client/Localization/ProtonVPN.Client.Localization.Installers/ProtonVPN.Client.Localization.Installers.csproj	2026-12-24 08:25:49.722655524 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RootNamespace>ProtonVPN.Client.Localization.Installers</RootNamespace>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <UseWinUI>true</UseWinUI>
+diff -ruN orig/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs win-app-master/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs
+--- orig/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs	2026-12-24 08:25:24.885306012 +0000
++++ win-app-master/src/Client/Logic/Connection/ProtonVPN.Client.Logic.Connection/RequestCreators/ConnectionRequestCreatorBase.cs	2026-12-24 08:25:49.698310555 +0000
+@@ -31,6 +31,7 @@
+ using ProtonVPN.ProcessCommunication.Contracts.Entities.Settings;
+ using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn;
+ using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn.Extensions;
++using ProtonVPN.Common.Core.Helpers;
+ 
+ namespace ProtonVPN.Client.Logic.Connection.RequestCreators;
+ 
+@@ -187,6 +188,13 @@
+     private void SetProtocolBucket(VpnProtocol protocol,
+         List<VpnProtocol> preferredProtocols, List<VpnProtocol> fallbackProtocols)
+     {
++        // protun.dll imports SetInterfaceDnsSettings, which is missing below build 19041.
++        if (OSVersion.IsDownlevelWindows10() &&
++            protocol is VpnProtocol.ProTunUdp or VpnProtocol.ProTunTcp or VpnProtocol.ProTunTls)
++        {
++            return;
++        }
++
+         if (Settings.DisabledSmartProtocols.Contains(protocol))
+         {
+             fallbackProtocols.Add(protocol);
+diff -ruN orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates/ProtonVPN.Client.Logic.Updates.csproj win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates/ProtonVPN.Client.Logic.Updates.csproj
+--- orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates/ProtonVPN.Client.Logic.Updates.csproj	2026-12-24 08:25:24.888565685 +0000
++++ win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates/ProtonVPN.Client.Logic.Updates.csproj	2026-12-24 08:25:49.722109396 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <UseWinUI>true</UseWinUI>
+         <EnableMsixTooling>true</EnableMsixTooling>
+diff -ruN orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Contracts/ProtonVPN.Client.Logic.Updates.Contracts.csproj win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Contracts/ProtonVPN.Client.Logic.Updates.Contracts.csproj
+--- orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Contracts/ProtonVPN.Client.Logic.Updates.Contracts.csproj	2026-12-24 08:25:24.888502861 +0000
++++ win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Contracts/ProtonVPN.Client.Logic.Updates.Contracts.csproj	2026-12-24 08:25:49.722006609 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <ImplicitUsings>enable</ImplicitUsings>
+         <Nullable>enable</Nullable>
+diff -ruN orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Installers/ProtonVPN.Client.Logic.Updates.Installers.csproj win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Installers/ProtonVPN.Client.Logic.Updates.Installers.csproj
+--- orig/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Installers/ProtonVPN.Client.Logic.Updates.Installers.csproj	2026-12-24 08:25:24.888519381 +0000
++++ win-app-master/src/Client/Logic/Updates/ProtonVPN.Client.Logic.Updates.Installers/ProtonVPN.Client.Logic.Updates.Installers.csproj	2026-12-24 08:25:49.721787805 +0000
+@@ -2,7 +2,7 @@
+     <PropertyGroup>
+         <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+         <PreserveCompilationContext>true</PreserveCompilationContext>
+-        <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+         <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+         <UseWinUI>true</UseWinUI>
+         <EnableMsixTooling>true</EnableMsixTooling>
+diff -ruN orig/src/Client/ProtonVPN.Client/ProtonVPN.Client.csproj win-app-master/src/Client/ProtonVPN.Client/ProtonVPN.Client.csproj
+--- orig/src/Client/ProtonVPN.Client/ProtonVPN.Client.csproj	2026-12-24 08:25:24.892123249 +0000
++++ win-app-master/src/Client/ProtonVPN.Client/ProtonVPN.Client.csproj	2026-12-24 08:25:49.723036487 +0000
+@@ -3,7 +3,7 @@
+     <OutputType>WinExe</OutputType>
+     <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+     <PreserveCompilationContext>true</PreserveCompilationContext>
+-    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+     <RootNamespace>ProtonVPN.Client</RootNamespace>
+     <ApplicationIcon>Assets/ProtonVPN.ico</ApplicationIcon>
+     <ApplicationManifest>app.manifest</ApplicationManifest>
+@@ -17,7 +17,7 @@
+     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+     <OutputPath>..\..\bin</OutputPath>
+-    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
++    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+diff -ruN orig/src/Client/ProtonVPN.Client.Core/ProtonVPN.Client.Core.csproj win-app-master/src/Client/ProtonVPN.Client.Core/ProtonVPN.Client.Core.csproj
+--- orig/src/Client/ProtonVPN.Client.Core/ProtonVPN.Client.Core.csproj	2026-12-24 08:25:24.889946671 +0000
++++ win-app-master/src/Client/ProtonVPN.Client.Core/ProtonVPN.Client.Core.csproj	2026-12-24 08:25:49.722840665 +0000
+@@ -3,7 +3,7 @@
+   <PropertyGroup>
+     <TargetFramework>$(NetVersion)-windows10.0.22621.0</TargetFramework>
+     <PreserveCompilationContext>true</PreserveCompilationContext>
+-    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
++    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+     <RootNamespace>ProtonVPN.Client.Core</RootNamespace>
+     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+     <UseWinUI>true</UseWinUI>
+diff -ruN orig/src/Common/ProtonVPN.Common.Core/Helpers/OSVersion.cs win-app-master/src/Common/ProtonVPN.Common.Core/Helpers/OSVersion.cs
+--- orig/src/Common/ProtonVPN.Common.Core/Helpers/OSVersion.cs	2026-12-24 08:25:24.901474956 +0000
++++ win-app-master/src/Common/ProtonVPN.Common.Core/Helpers/OSVersion.cs	2026-12-24 08:25:49.695758418 +0000
+@@ -84,6 +84,12 @@
+         return _platformVersionString.Value;
+     }
+ 
++    /// <summary>Builds below 19041 lack the APIs used by the callout driver and ProTun.</summary>
++    public static bool IsDownlevelWindows10()
++    {
++        return !IsOrHigherThan(new Version(10, 0, 19041));
++    }
++
+     public static bool IsWindows11OrHigher()
+     {
+         return IsOrHigherThan(Windows11Version);
+diff -ruN orig/src/ProtonVPN.Service/Driver/CalloutDriver.cs win-app-master/src/ProtonVPN.Service/Driver/CalloutDriver.cs
+--- orig/src/ProtonVPN.Service/Driver/CalloutDriver.cs	2026-12-24 08:25:24.919101275 +0000
++++ win-app-master/src/ProtonVPN.Service/Driver/CalloutDriver.cs	2026-12-24 08:25:49.696587012 +0000
+@@ -18,6 +18,7 @@
+  */
+ 
+ using ProtonVPN.OperatingSystems.Services.Contracts;
++using ProtonVPN.Common.Core.Helpers;
+ 
+ namespace ProtonVPN.Service.Driver;
+ 
+@@ -32,6 +33,12 @@
+ 
+     public void Start()
+     {
++        // The driver imports ExAllocatePool2, so it cannot load below build 19041.
++        if (OSVersion.IsDownlevelWindows10())
++        {
++            return;
++        }
++
+         if (!_service.IsRunning())
+         {
+             _service.StartWithRetry();
+diff -ruN orig/src/ProtonVPN.Service/Firewall/Firewall.cs win-app-master/src/ProtonVPN.Service/Firewall/Firewall.cs
+--- orig/src/ProtonVPN.Service/Firewall/Firewall.cs	2026-12-24 08:25:24.919199302 +0000
++++ win-app-master/src/ProtonVPN.Service/Firewall/Firewall.cs	2026-12-24 08:25:49.697460682 +0000
+@@ -29,6 +29,7 @@
+ using ProtonVPN.Service.Driver;
+ using ProtonVPN.Vpn.NRPT;
+ using Action = ProtonVPN.NetworkFilter.Action;
++using ProtonVPN.Common.Core.Helpers;
+ 
+ namespace ProtonVPN.Service.Firewall;
+ 
+@@ -284,7 +285,8 @@
+ 
+     private bool IsDnsCalloutFilterMissingOrOutdated(FirewallParams firewallParams)
+     {
+-        return firewallParams.DnsBlockMode == DnsBlockMode.Callout &&
++        return !OSVersion.IsDownlevelWindows10() &&
++               firewallParams.DnsBlockMode == DnsBlockMode.Callout &&
+                firewallParams.AddInterfaceFilters &&
+                (!_dnsCalloutFiltersAdded || firewallParams.InterfaceIndex != _lastParams.InterfaceIndex);
+     }
+@@ -437,6 +439,12 @@
+     {
+         DnsBlockMode dnsBlockMode = firewallParams?.DnsBlockMode ?? DnsBlockMode.Nrpt;
+ 
++        // No driver on old builds: use NRPT. The port 53 block filters stay in place.
++        if (dnsBlockMode == DnsBlockMode.Callout && OSVersion.IsDownlevelWindows10())
++        {
++            dnsBlockMode = DnsBlockMode.Nrpt;
++        }
++
+         switch (dnsBlockMode)
+         {
+             case DnsBlockMode.Nrpt:
+diff -ruN orig/src/ProtonVPN.Service/Settings/ServiceSettings.cs win-app-master/src/ProtonVPN.Service/Settings/ServiceSettings.cs
+--- orig/src/ProtonVPN.Service/Settings/ServiceSettings.cs	2026-12-24 08:25:24.919587780 +0000
++++ win-app-master/src/ProtonVPN.Service/Settings/ServiceSettings.cs	2026-12-24 08:25:49.697805502 +0000
+@@ -26,6 +26,7 @@
+ using ProtonVPN.ProcessCommunication.Contracts.Entities.Settings;
+ using ProtonVPN.ProcessCommunication.Contracts.Entities.Vpn;
+ using ProtonVPN.Service.Firewall;
++using ProtonVPN.Common.Core.Helpers;
+ 
+ namespace ProtonVPN.Service.Settings;
+ 
+@@ -58,6 +59,13 @@
+         get
+         {
+             Load();
++
++            // Split tunneling needs the callout driver. Without it, include mode would leak.
++            if (OSVersion.IsDownlevelWindows10())
++            {
++                return new SplitTunnelSettingsIpcEntity { Mode = SplitTunnelModeIpcEntity.Disabled };
++            }
++
+             return _settings.SplitTunnel ??= new SplitTunnelSettingsIpcEntity();
+         }
+     }
